@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADD NEW TODO</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <div class="logo">TD</div>
+                <div>
+                    <div class="title">Add a new task</div>
+                    <div class="subtitle">Quickly add items to your to-do list</div>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="/todo"><button class="btn">Back</button></a>
+            </div>
+        </header>
+
+        <main class="grid">
+            <section class="card" style="max-width:1200px;margin:auto;">
+                <h2>New Task</h2>
+                <form action="/todo/add" method="post" class="new-todo" style="margin-top:12px;">
+                    <input class="input" name="list" required placeholder="Enter task, e.g. Call Alice" />
+                    <button class="btn" type="submit">Add</button>
+                </form>
+                <div class="footer">Tip: Keep titles short and actionable.</div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

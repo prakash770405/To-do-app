@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create your todo</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <div class="logo">TD</div>
+                <div>
+                    <div class="title">Create your to-do list</div>
+                    <div class="subtitle">Simple. Fast. Delightful.</div>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="/todo/add"><button class="btn">Add Todo</button></a>
+            </div>
+        </header>
+
+        <main class="grid">
+            <section class="card" style="grid-column:1/-1;">
+                <h2>My Tasks</h2>
+                <% if (result && result.length) { %>
+                <ul class="todo-list">
+                    <% for (task of result) { %>
+                    <li class="todo-item">
+                        <div class="left">
+                            <div class="check">✓</div>
+                            <div class="text"><%= task.list %></div>
+                        </div>
+                        <div class="controls">
+                            <form action="/todo/<%=task.list%>/delete?_method=DELETE" method="post">
+                                <button class="control-btn danger" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </li>
+                    <% } %>
+                </ul>
+                <% } else { %>
+                <div class="empty card">
+                    <p class="small">No tasks yet. Click "Add Todo" to create your first task.</p>
+                </div>
+                <% } %>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
